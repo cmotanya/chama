@@ -31,7 +31,6 @@ export async function confirmCode(input: { phone: string; code: string }) {
       .limit(1);
 
     if (
-      !code ||
       !code.codeHash ||
       code.expiresAt < new Date() ||
       code.attempts >= MAX_RESET_ATTEMPTS

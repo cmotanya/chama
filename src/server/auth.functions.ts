@@ -43,3 +43,7 @@ export const confirmCodeFn = createServerFn({ method: "POST" })
 export const resetPinFn = createServerFn({ method: "POST" })
   .validator(resetPinSchema)
   .handler(async ({ data }) => resetPin(data));
+
+export const signoutFn = createServerFn({ method: "POST" }).handler(async () =>
+  logoutUser(),
+);

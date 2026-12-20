@@ -16,6 +16,7 @@ import { Route as authRequestCodeRouteImport } from './routes/(auth)/request-cod
 import { Route as authResetPinRouteImport } from './routes/(auth)/reset-pin'
 import { Route as authSignInRouteImport } from './routes/(auth)/sign-in'
 import { Route as authSignUpRouteImport } from './routes/(auth)/sign-up'
+import { Route as authSignoutRouteImport } from './routes/(auth)/signout'
 import { Route as AuthedDashboardRouteImport } from './routes/_authed/dashboard'
 import { Route as AuthedOnboardingRouteImport } from './routes/_authed/onboarding'
 
@@ -53,6 +54,11 @@ const authSignUpRoute = authSignUpRouteImport.update({
   path: '/sign-up',
   getParentRoute: () => authRouteRoute,
 } as any)
+const authSignoutRoute = authSignoutRouteImport.update({
+  id: '/signout',
+  path: '/signout',
+  getParentRoute: () => authRouteRoute,
+} as any)
 const AuthedDashboardRoute = AuthedDashboardRouteImport.update({
   id: '/_authed/dashboard',
   path: '/dashboard',
@@ -71,6 +77,7 @@ export interface FileRoutesByFullPath {
   '/reset-pin': typeof authResetPinRoute
   '/sign-in': typeof authSignInRoute
   '/sign-up': typeof authSignUpRoute
+  '/signout': typeof authSignoutRoute
   '/dashboard': typeof AuthedDashboardRoute
   '/onboarding': typeof AuthedOnboardingRoute
 }
@@ -81,6 +88,7 @@ export interface FileRoutesByTo {
   '/reset-pin': typeof authResetPinRoute
   '/sign-in': typeof authSignInRoute
   '/sign-up': typeof authSignUpRoute
+  '/signout': typeof authSignoutRoute
   '/dashboard': typeof AuthedDashboardRoute
   '/onboarding': typeof AuthedOnboardingRoute
 }
@@ -93,6 +101,7 @@ export interface FileRoutesById {
   '/(auth)/reset-pin': typeof authResetPinRoute
   '/(auth)/sign-in': typeof authSignInRoute
   '/(auth)/sign-up': typeof authSignUpRoute
+  '/(auth)/signout': typeof authSignoutRoute
   '/_authed/dashboard': typeof AuthedDashboardRoute
   '/_authed/onboarding': typeof AuthedOnboardingRoute
 }
@@ -105,6 +114,7 @@ export interface FileRouteTypes {
     | '/reset-pin'
     | '/sign-in'
     | '/sign-up'
+    | '/signout'
     | '/dashboard'
     | '/onboarding'
   fileRoutesByTo: FileRoutesByTo
@@ -115,6 +125,7 @@ export interface FileRouteTypes {
     | '/reset-pin'
     | '/sign-in'
     | '/sign-up'
+    | '/signout'
     | '/dashboard'
     | '/onboarding'
   id:
@@ -126,6 +137,7 @@ export interface FileRouteTypes {
     | '/(auth)/reset-pin'
     | '/(auth)/sign-in'
     | '/(auth)/sign-up'
+    | '/(auth)/signout'
     | '/_authed/dashboard'
     | '/_authed/onboarding'
   fileRoutesById: FileRoutesById
@@ -188,6 +200,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof authSignUpRouteImport
       parentRoute: typeof authRouteRoute
     }
+    '/(auth)/signout': {
+      id: '/(auth)/signout'
+      path: '/signout'
+      fullPath: '/signout'
+      preLoaderRoute: typeof authSignoutRouteImport
+      parentRoute: typeof authRouteRoute
+    }
     '/_authed/dashboard': {
       id: '/_authed/dashboard'
       path: '/dashboard'
@@ -211,6 +230,7 @@ interface authRouteRouteChildren {
   authResetPinRoute: typeof authResetPinRoute
   authSignInRoute: typeof authSignInRoute
   authSignUpRoute: typeof authSignUpRoute
+  authSignoutRoute: typeof authSignoutRoute
 }
 
 const authRouteRouteChildren: authRouteRouteChildren = {
@@ -219,6 +239,7 @@ const authRouteRouteChildren: authRouteRouteChildren = {
   authResetPinRoute: authResetPinRoute,
   authSignInRoute: authSignInRoute,
   authSignUpRoute: authSignUpRoute,
+  authSignoutRoute: authSignoutRoute,
 }
 
 const authRouteRouteWithChildren = authRouteRoute._addFileChildren(

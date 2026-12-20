@@ -13,7 +13,7 @@ export async function resetPin(input: {
   const normalizedPhone = input.phone.trim();
 
   try {
-    const [verifiedReset] = await db
+    const verifiedResets = await db
       .delete(pinReset)
       .where(
         and(
@@ -24,7 +24,7 @@ export async function resetPin(input: {
       )
       .returning({ phone: pinReset.phone });
 
-    if (!verifiedReset) {
+    if (verifiedResets.length === 0) {
       return {
         ok: false,
         message: "Your reset code has expired. Request a new code and try again.",
