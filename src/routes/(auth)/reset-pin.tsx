@@ -1,0 +1,116 @@
+import { TextField } from "#/components/forms/text-field";
+import { Button } from "#/components/ui/button";
+import { resetPinSchema } from "#/lib/validations/auth";
+import { resetPinFn } from "#/server/auth.functions";
+import { revalidateLogic, useForm } from "@tanstack/react-form";
+import {
+  createFileRoute,
+  Link,
+  redirect,
+  useRouter,
+} from "@tanstack/react-router";
+import { ArrowRight } from "lucide-react";
+import toast from "react-hot-toast";
+
+export const Route = createFileRoute("/(auth)/reset-pin")({
+  validateSearch: (search: Record<string, unknown>) => ({
+    phone: typeof search.phone === "string" ? search.phone : "",
+  }),
+  beforeLoad: ({ search }) => {
+    if (!search.phone) {
+      throw redirect({ to: "/request-code" });
+    }
+  },
+  component: resetPin,
+});
+
+function resetPin() {
+  const router = useRouter();
+  const { phone } = Route.useSearch();
+
+  const { handleSubmit, Field, Subscribe } = useForm({
+    defaultValues: { phone, pin: "" },
+    validationLogic: revalidateLogic(),
+    validators: { onDynamic: resetPinSchema },
+
+    onSubmit: async ({ value }) => {
+      try {
+        const result = await resetPinFn({ data: value });
+        if (!result.ok) {
+          toast.error(result.message);
+          return;
+        }
+
+        toast.success("PIN updated. Log in with your new PIN.");
+        await router.invalidate();
+        await router.navigate({ to: "/sign-in" });
+      } catch {
+        toast.error("We couldn't reset your PIN. Please try again.");
+      }
+    },
+
+    onSubmitInvalid() {
+      toast.error("Enter a 4-digit pin.");
+      document.querySelector<HTMLElement>('[aria-invalid="true"]')?.focus();
+    },
+  });
+
+  return (
+    <section className="mx-auto flex min-h-dvh w-full max-w-md flex-col items-center justify-center px-6 pt-20 pb-5">
+      <div>
+        <h1 className="text-[32px] leading-tight font-semibold tracking-tight">
+          Set New Pin
+        </h1>
+      </div>
+
+      <form
+        onSubmit={(e) => {
+          e.preventDefault();
+          e.stopPropagation();
+          void handleSubmit();
+        }}
+        className="mt-10 flex w-full flex-1 flex-col px-6"
+      >
+        <Field name="pin">
+          {(field) => (
+            <TextField
+              field={field}
+              type="password"
+              inputMode="numeric"
+              autoComplete="new-password"
+              maxLength={4}
+              label="New 4-digit PIN"
+              placeholder="••••"
+            />
+          )}
+        </Field>
+
+        <div className="mt-auto flex flex-col gap-3 pt-10">
+          <Subscribe selector={(s) => s.isSubmitting}>
+            {(isSubmitting) => (
+              <Button type="submit" disabled={isSubmitting}>
+                {isSubmitting ? (
+                  "Saving PIN..."
+                ) : (
+                  <>
+                    Save new PIN <ArrowRight />
+                  </>
+                )}
+              </Button>
+            )}
+          </Subscribe>
+        </div>
+
+        <p className="text-muted-foreground self-end text-sm">
+          Remembered it?{" "}
+          <Link
+            to="/sign-in"
+            className="text-foreground text-base font-semibold underline"
+          >
+            Back to login
+          </Link>
+        </p>
+      </form>
+    </section>
+  );
+}
