@@ -9,7 +9,7 @@ interface FieldProps extends React.ComponentProps<"input"> {
 }
 
 const inputClass =
-  "h-[45px] w-full rounded-3xl border-[1.5px] border-border px-5 font-medium text-foreground placeholder:text-muted-foreground/50 outline-none focus-visible:ring-2 focus-visible:border-none transition-all focus-visible:ring-ring";
+  "h-[45px] w-full rounded-3xl border-[1.5px] border-border px-5 font-medium text-foreground placeholder:text-muted-foreground/50 outline-none transition-all duration-100 ease-in-out focus-visible:border-0 focus-visible:ring-2 focus-visible:ring-ring";
 
 export function TextField({
   field,
@@ -45,7 +45,7 @@ export function TextField({
           }
           className={cn(
             inputClass,
-            error && "border-error focus-visible:ring-error",
+            error && "border-error focus-visible:border-error",
             className,
           )}
           {...props}

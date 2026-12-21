@@ -74,7 +74,7 @@ function confirmCodePage() {
     },
 
     onSubmitInvalid() {
-      toast.error("Enter the 6-digit code we sent to your phone.");
+      toast.error("Enter the 6-digit reset code.");
       document.querySelector<HTMLElement>('[aria-invalid="true"]')?.focus();
     },
   });
@@ -84,7 +84,7 @@ function confirmCodePage() {
         <h1 className="text-[32px] leading-tight font-semibold tracking-tight">
           Enter Reset Code
         </h1>
-        <p className="">Enter the code we sent to your phone</p>
+        <p className="">Enter the 6-digit reset code to continue.</p>
       </div>
 
       <form
@@ -132,13 +132,13 @@ function confirmCodePage() {
             {isResending ? "Requesting another code..." : "Resend code"}
           </Button>
 
-          <p className="text-muted-foreground self-end text-sm">
-            Incorrect number?{" "}
+          <p className="text-muted-foreground pt-3 text-center text-sm">
+            Wrong phone number?{" "}
             <Link
               to="/request-code"
               className="text-foreground self-end text-sm font-semibold underline"
             >
-              Change it here
+              Change number
             </Link>
           </p>
         </div>

@@ -59,7 +59,7 @@ function resetPin() {
     <section className="mx-auto flex min-h-dvh w-full max-w-md flex-col items-center justify-center px-6 pt-20 pb-5">
       <div>
         <h1 className="text-[32px] leading-tight font-semibold tracking-tight">
-          Set New Pin
+          Set new PIN
         </h1>
       </div>
 
@@ -90,10 +90,10 @@ function resetPin() {
             {(isSubmitting) => (
               <Button type="submit" disabled={isSubmitting}>
                 {isSubmitting ? (
-                  "Saving PIN..."
+                  "Setting PIN..."
                 ) : (
                   <>
-                    Save new PIN <ArrowRight />
+                    Set new PIN <ArrowRight />
                   </>
                 )}
               </Button>
@@ -101,8 +101,8 @@ function resetPin() {
           </Subscribe>
         </div>
 
-        <p className="text-muted-foreground self-end text-sm">
-          Remembered it?{" "}
+        <p className="text-muted-foreground pt-3 text-center text-sm">
+          Remembered your PIN?{" "}
           <Link
             to="/sign-in"
             className="text-foreground text-base font-semibold underline"

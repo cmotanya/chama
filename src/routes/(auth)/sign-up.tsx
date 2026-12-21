@@ -58,13 +58,13 @@ function signUpPage() {
   });
 
   return (
-    <section className="bg-background text-foreground relative mx-auto flex min-h-dvh w-full max-w-md flex-col items-center px-6 pt-16 pb-5">
+    <section className="bg-background text-foreground relative mx-auto flex min-h-dvh w-full flex-col items-center pt-16">
       <header className="text-center">
         <h1 className="text-[32px] leading-tight font-semibold tracking-tight">
           Create account
         </h1>
         <p className="text-muted-foreground">
-          You'll set up and manage your chama.
+          Set up and manage your chama in one place.
         </p>
       </header>
 
@@ -74,7 +74,7 @@ function signUpPage() {
           e.stopPropagation();
           handleSubmit();
         }}
-        className="mt-10 flex w-full flex-1 flex-col px-6"
+        className="mt-10 flex w-full max-w-md flex-1 flex-col px-10"
       >
         <div className="flex flex-col gap-5">
           <Field
@@ -208,7 +208,14 @@ function signUpPage() {
         </div>
       </form>
 
-      {/* <ThemeToggle className="absolute right-3 bottom-3" /> */}
+      <footer
+        aria-label="Policies and support"
+        className="text-muted-foreground mx-auto mt-8 flex w-[60%] items-center justify-around gap-6 p-1.5 font-semibold"
+      >
+        <span className="text-xs">Privacy</span>
+        <span className="text-xs">Terms</span>
+        <span className="text-xs">Help</span>
+      </footer>
     </section>
   );
 }

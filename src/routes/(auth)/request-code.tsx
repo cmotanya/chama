@@ -49,7 +49,7 @@ function requestCodePage() {
     <section className="mx-auto flex min-h-dvh w-full max-w-md flex-col items-center justify-center px-6 pt-20 pb-5">
       <div className="text-center">
         <h1 className="text-[32px] font-semibold tracking-tight">
-          Forgot Your Pin
+          Forgot your PIN?
         </h1>
         <p className="text-muted-foreground leading-tight">
           Enter your phone number and we'll text you a code.
@@ -85,15 +85,15 @@ function requestCodePage() {
                   "Sending code..."
                 ) : (
                   <>
-                    Send code <ArrowRight />
+                    Send reset code <ArrowRight />
                   </>
                 )}
               </Button>
             )}
           </Subscribe>
 
-          <p className="text-muted-foreground self-end text-sm">
-            Remember password?{" "}
+          <p className="text-muted-foreground pt-3 text-center text-sm">
+            Remembered your PIN?{" "}
             <Link
               to="/sign-in"
               className="text-foreground text-base font-semibold underline"

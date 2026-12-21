@@ -61,7 +61,7 @@ function signInPage() {
         <h1 className="text-[32px] leading-tight font-semibold tracking-tight">
           Welcome back
         </h1>
-        <p className="text-muted-foreground">Log in to see your chama.</p>
+        <p className="text-muted-foreground">Sign in to see your chama.</p>
       </header>
 
       <form
