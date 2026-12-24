@@ -45,7 +45,7 @@ export function TextField({
           }
           className={cn(
             inputClass,
-            error && "border-error focus-visible:border-error",
+            error && "ring-error focus-visible:ring-error",
             className,
           )}
           {...props}

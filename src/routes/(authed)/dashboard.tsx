@@ -2,7 +2,7 @@ import { Button } from "#/components/ui/button";
 import { currentUserFn } from "#/server/auth.functions";
 import { createFileRoute, Link, redirect } from "@tanstack/react-router";
 
-export const Route = createFileRoute("/_authed/dashboard")({
+export const Route = createFileRoute("/(authed)/dashboard")({
   beforeLoad: async () => {
     const user = await currentUserFn();
 

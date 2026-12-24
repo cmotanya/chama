@@ -15,6 +15,10 @@ import { loginWithPin } from "./auth-server/auth.server.sign-in";
 import { requestCode } from "./auth-server/auth.server.request-code";
 import { confirmCode } from "./auth-server/auth.server.confirm-code";
 import { resetPin } from "./auth-server/auth.server.reset-pin";
+import { getCookie, setCookie } from "@tanstack/react-start/server";
+
+const WELCOME_COOKIE = "chama_welcome";
+const ONE_YEAR_SECONDS = 60 * 60 * 24 * 365;
 
 export const loginFn = createServerFn({ method: "POST" })
   .validator(loginSchema)
@@ -46,4 +50,23 @@ export const resetPinFn = createServerFn({ method: "POST" })
 
 export const signoutFn = createServerFn({ method: "POST" }).handler(async () =>
   logoutUser(),
+);
+
+export const welcomeFn = createServerFn({ method: "POST" }).handler(
+  async () => {
+    setCookie(WELCOME_COOKIE, "1", {
+      path: "/",
+      sameSite: "lax",
+      secure: process.env.NODE_ENV === "production",
+      maxAge: ONE_YEAR_SECONDS,
+    });
+    return { ok: true };
+  },
+);
+
+export const getRedirectFn = createServerFn({ method: "GET" }).handler(
+  async () => {
+    const seen = getCookie(WELCOME_COOKIE);
+    return seen === "1" ? ("/sign-in" as const) : ("/welcome" as const);
+  },
 );

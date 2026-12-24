@@ -1,26 +1,30 @@
 import ThemeToggle from "#/components/theme/theme-toggle";
+import { Button } from "#/components/ui/button";
+import { Link } from "@tanstack/react-router";
+import { ArrowRight } from "lucide-react";
 
 export const NotFound = () => {
   return (
     <section className="relative mx-auto flex min-h-dvh max-w-6xl flex-col items-center justify-center gap-10 px-8 lg:flex-row lg:gap-16">
-      <div className="text-center">
-        <span className="bg-error-surface text-error inline-block rounded-full px-3 py-1 font-medium tracking-wider uppercase">
-          Error 404
-        </span>
-        <h1 className="mt-3 text-4xl leading-tight font-bold tracking-tight sm:text-4xl">
-          Page not found
-        </h1>
-        <p className="text-muted-foreground mt-2 leading-snug sm:text-lg">
-          We couldn&apos;t find the page you were looking for. It may have moved
-          or the address may be incorrect.
-        </p>
+      <div className="space-y-10 text-center">
+        <div>
+          <span className="bg-error-surface text-error inline-block rounded-full px-3 py-1 font-medium tracking-wider uppercase">
+            Error 404
+          </span>
+          <h1 className="mt-3 text-4xl leading-tight font-bold tracking-tight sm:text-4xl">
+            Page not found
+          </h1>
+          <p className="text-muted-foreground mt-2 leading-snug sm:text-lg">
+            We couldn't find the page you were looking for. It may have moved or
+            the address may be incorrect.
+          </p>
+        </div>
 
-        <a
-          href="/"
-          className="bg-primary text-primary-foreground mt-8 inline-flex items-center justify-center rounded-2xl px-6 py-3 font-semibold shadow-sm transition hover:-translate-y-0.5 hover:shadow-md focus-visible:outline-2 focus-visible:outline-offset-4"
-        >
-          Return Home
-        </a>
+        <Button asChild>
+          <Link to="/sign-in">
+            Sign in <ArrowRight />
+          </Link>
+        </Button>
       </div>
 
       <img

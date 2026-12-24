@@ -11,14 +11,15 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as authRouteRouteImport } from './routes/(auth)/route'
+import { Route as WelcomeRouteImport } from './routes/welcome'
 import { Route as authConfirmCodeRouteImport } from './routes/(auth)/confirm-code'
 import { Route as authRequestCodeRouteImport } from './routes/(auth)/request-code'
 import { Route as authResetPinRouteImport } from './routes/(auth)/reset-pin'
 import { Route as authSignInRouteImport } from './routes/(auth)/sign-in'
 import { Route as authSignUpRouteImport } from './routes/(auth)/sign-up'
 import { Route as authSignoutRouteImport } from './routes/(auth)/signout'
-import { Route as AuthedDashboardRouteImport } from './routes/_authed/dashboard'
-import { Route as AuthedOnboardingRouteImport } from './routes/_authed/onboarding'
+import { Route as authedDashboardRouteImport } from './routes/(authed)/dashboard'
+import { Route as authedOnboardingRouteImport } from './routes/(authed)/onboarding'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -27,6 +28,11 @@ const IndexRoute = IndexRouteImport.update({
 } as any)
 const authRouteRoute = authRouteRouteImport.update({
   id: '/(auth)',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const WelcomeRoute = WelcomeRouteImport.update({
+  id: '/welcome',
+  path: '/welcome',
   getParentRoute: () => rootRouteImport,
 } as any)
 const authConfirmCodeRoute = authConfirmCodeRouteImport.update({
@@ -59,56 +65,60 @@ const authSignoutRoute = authSignoutRouteImport.update({
   path: '/signout',
   getParentRoute: () => authRouteRoute,
 } as any)
-const AuthedDashboardRoute = AuthedDashboardRouteImport.update({
-  id: '/_authed/dashboard',
+const authedDashboardRoute = authedDashboardRouteImport.update({
+  id: '/(authed)/dashboard',
   path: '/dashboard',
   getParentRoute: () => rootRouteImport,
 } as any)
-const AuthedOnboardingRoute = AuthedOnboardingRouteImport.update({
-  id: '/_authed/onboarding',
+const authedOnboardingRoute = authedOnboardingRouteImport.update({
+  id: '/(authed)/onboarding',
   path: '/onboarding',
   getParentRoute: () => rootRouteImport,
 } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/welcome': typeof WelcomeRoute
   '/confirm-code': typeof authConfirmCodeRoute
   '/request-code': typeof authRequestCodeRoute
   '/reset-pin': typeof authResetPinRoute
   '/sign-in': typeof authSignInRoute
   '/sign-up': typeof authSignUpRoute
   '/signout': typeof authSignoutRoute
-  '/dashboard': typeof AuthedDashboardRoute
-  '/onboarding': typeof AuthedOnboardingRoute
+  '/dashboard': typeof authedDashboardRoute
+  '/onboarding': typeof authedOnboardingRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/welcome': typeof WelcomeRoute
   '/confirm-code': typeof authConfirmCodeRoute
   '/request-code': typeof authRequestCodeRoute
   '/reset-pin': typeof authResetPinRoute
   '/sign-in': typeof authSignInRoute
   '/sign-up': typeof authSignUpRoute
   '/signout': typeof authSignoutRoute
-  '/dashboard': typeof AuthedDashboardRoute
-  '/onboarding': typeof AuthedOnboardingRoute
+  '/dashboard': typeof authedDashboardRoute
+  '/onboarding': typeof authedOnboardingRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/(auth)': typeof authRouteRouteWithChildren
+  '/welcome': typeof WelcomeRoute
   '/(auth)/confirm-code': typeof authConfirmCodeRoute
   '/(auth)/request-code': typeof authRequestCodeRoute
   '/(auth)/reset-pin': typeof authResetPinRoute
   '/(auth)/sign-in': typeof authSignInRoute
   '/(auth)/sign-up': typeof authSignUpRoute
   '/(auth)/signout': typeof authSignoutRoute
-  '/_authed/dashboard': typeof AuthedDashboardRoute
-  '/_authed/onboarding': typeof AuthedOnboardingRoute
+  '/(authed)/dashboard': typeof authedDashboardRoute
+  '/(authed)/onboarding': typeof authedOnboardingRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
+    | '/welcome'
     | '/confirm-code'
     | '/request-code'
     | '/reset-pin'
@@ -120,6 +130,7 @@ export interface FileRouteTypes {
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
+    | '/welcome'
     | '/confirm-code'
     | '/request-code'
     | '/reset-pin'
@@ -132,21 +143,23 @@ export interface FileRouteTypes {
     | '__root__'
     | '/'
     | '/(auth)'
+    | '/welcome'
     | '/(auth)/confirm-code'
     | '/(auth)/request-code'
     | '/(auth)/reset-pin'
     | '/(auth)/sign-in'
     | '/(auth)/sign-up'
     | '/(auth)/signout'
-    | '/_authed/dashboard'
-    | '/_authed/onboarding'
+    | '/(authed)/dashboard'
+    | '/(authed)/onboarding'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   authRouteRoute: typeof authRouteRouteWithChildren
-  AuthedDashboardRoute: typeof AuthedDashboardRoute
-  AuthedOnboardingRoute: typeof AuthedOnboardingRoute
+  WelcomeRoute: typeof WelcomeRoute
+  authedDashboardRoute: typeof authedDashboardRoute
+  authedOnboardingRoute: typeof authedOnboardingRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -163,6 +176,13 @@ declare module '@tanstack/react-router' {
       path: ''
       fullPath: '/'
       preLoaderRoute: typeof authRouteRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/welcome': {
+      id: '/welcome'
+      path: '/welcome'
+      fullPath: '/welcome'
+      preLoaderRoute: typeof WelcomeRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/(auth)/confirm-code': {
@@ -207,18 +227,18 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof authSignoutRouteImport
       parentRoute: typeof authRouteRoute
     }
-    '/_authed/dashboard': {
-      id: '/_authed/dashboard'
+    '/(authed)/dashboard': {
+      id: '/(authed)/dashboard'
       path: '/dashboard'
       fullPath: '/dashboard'
-      preLoaderRoute: typeof AuthedDashboardRouteImport
+      preLoaderRoute: typeof authedDashboardRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/_authed/onboarding': {
-      id: '/_authed/onboarding'
+    '/(authed)/onboarding': {
+      id: '/(authed)/onboarding'
       path: '/onboarding'
       fullPath: '/onboarding'
-      preLoaderRoute: typeof AuthedOnboardingRouteImport
+      preLoaderRoute: typeof authedOnboardingRouteImport
       parentRoute: typeof rootRouteImport
     }
   }
@@ -249,8 +269,9 @@ const authRouteRouteWithChildren = authRouteRoute._addFileChildren(
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   authRouteRoute: authRouteRouteWithChildren,
-  AuthedDashboardRoute: AuthedDashboardRoute,
-  AuthedOnboardingRoute: AuthedOnboardingRoute,
+  WelcomeRoute: WelcomeRoute,
+  authedDashboardRoute: authedDashboardRoute,
+  authedOnboardingRoute: authedOnboardingRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
