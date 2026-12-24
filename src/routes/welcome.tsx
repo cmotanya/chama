@@ -1,6 +1,7 @@
 import { Button } from "#/components/ui/button";
+import { welcomeFn } from "#/server/auth.functions";
 import { cn } from "#/lib/utils";
-import { createFileRoute, Link, useRouter } from "@tanstack/react-router";
+import { createFileRoute, useRouter } from "@tanstack/react-router";
 import { ArrowRight } from "lucide-react";
 import { useState } from "react";
 
@@ -49,26 +50,29 @@ function WelcomePage() {
   const buttonLabel =
     activeIndex === 0 ? "Get Started" : lastSlide ? "Finish" : "Next";
 
-  const handleNext = () => {
+  const handleSkip = async () => {
+    await welcomeFn();
+    await router.navigate({ to: "/sign-in" });
+  };
+
+  const handleNext = async () => {
     if (lastSlide) {
-      router.navigate({ to: "/sign-in" });
+      await welcomeFn();
+      await router.navigate({ to: "/sign-in" });
       return;
     }
-    setActiveIndex((prev) => Math.min(prev + 1, slides.length));
+    setActiveIndex((prev) => Math.min(prev + 1, slides.length - 1));
   };
 
   return (
     <section className="bg-background text-foreground relative mx-auto flex min-h-dvh w-full max-w-md flex-col items-center justify-center space-y-10 px-6 pt-10 pb-5">
-      <Link
-        to="/sign-in"
-        className={cn(
-          "ml-auto flex items-center font-medium",
-          lastSlide && "hidden",
-        )}
+      <button
+        type="button"
+        onClick={handleSkip}
+        className={cn("ml-auto font-medium", lastSlide && "hidden")}
       >
-        {" "}
-        {lastSlide ? "" : "Skip"}
-      </Link>
+        Skip
+      </button>
       <img
         src={currentSlide.imgSrc}
         className="bg-card border-border rounded-xl border p-2"
