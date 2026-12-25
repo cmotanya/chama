@@ -1,6 +1,13 @@
 import { useState } from "react";
 import { createFileRoute, Link, useRouter } from "@tanstack/react-router";
-import { ArrowRight, Eye, EyeOff, Fingerprint } from "lucide-react";
+import {
+  ArrowRight,
+  Eye,
+  EyeOff,
+  Fingerprint,
+  LockKeyhole,
+  Phone,
+} from "lucide-react";
 
 import ThemeToggle from "#/components/theme/theme-toggle";
 import { TextField } from "#/components/forms/text-field";
@@ -82,7 +89,8 @@ function signInPage() {
                 inputMode="tel"
                 autoComplete="tel"
                 label="Phone number"
-                placeholder="+254 712 345 678"
+                placeholder="712 345 678"
+                leadingIcon={<Phone size={18} />}
               />
             )}
           />
@@ -98,7 +106,7 @@ function signInPage() {
                   maxLength={4}
                   label="PIN"
                   placeholder={showPin ? "0000" : "••••"}
-                  className="pr-14"
+                  leadingIcon={<LockKeyhole size={18} />}
                   suffix={
                     <button
                       type="button"

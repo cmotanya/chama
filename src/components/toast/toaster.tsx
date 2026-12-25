@@ -6,7 +6,6 @@ export function Toaster() {
       position="top-center"
       toastOptions={{
         style: {
-          color: "var(--foreground)",
           border: "1px solid var(--border)",
           borderRadius: "16px",
           fontSize: "12px",
@@ -24,7 +23,7 @@ export function Toaster() {
           duration: 3500,
           style: {
             background: "var(--error)",
-            color: "var(--background)",
+            color: "var(--error-foreground)",
           },
         },
       }}

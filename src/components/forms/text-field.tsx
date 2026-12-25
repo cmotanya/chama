@@ -5,23 +5,26 @@ import type { AnyFieldApi } from "@tanstack/react-form";
 interface FieldProps extends React.ComponentProps<"input"> {
   label: string;
   field: AnyFieldApi;
+  leadingIcon?: React.ReactNode;
   suffix?: React.ReactNode;
 }
 
 const inputClass =
-  "h-[45px] w-full rounded-3xl border-[1.5px] border-border px-5 font-medium text-foreground placeholder:text-muted-foreground/50 outline-none transition-all duration-100 ease-in-out focus-visible:border-0 focus-visible:ring-2 focus-visible:ring-ring";
+  "h-[45px] w-full rounded-3xl border border-border font-medium text-foreground placeholder:text-muted-foreground pl-15 outline-none transition-all duration-100 ease-in-out focus-visible:border-0 focus-visible:ring-2 focus-visible:ring-ring";
 
 export function TextField({
   field,
   label,
   className,
+  leadingIcon,
   suffix,
   ...props
 }: FieldProps) {
   const error =
-    field.state.meta.isTouched && !field.state.meta.isValid
+    field.state.meta.isTouched && field.state.meta.errors.length > 0
       ? field.state.meta.errors.map((err) => err?.message)
       : undefined;
+  const isValid = field.state.meta.isTouched && field.state.meta.isValid;
 
   return (
     <div className="flex flex-col gap-1">
@@ -45,11 +48,17 @@ export function TextField({
           }
           className={cn(
             inputClass,
-            error && "ring-error focus-visible:ring-error",
+            error && "border-error focus-visible:ring-error",
+            isValid && "border-success focus-visible:ring-success",
             className,
           )}
           {...props}
         />
+        {leadingIcon && (
+          <div className="text-muted-foreground pointer-events-none absolute inset-y-0 left-5 flex items-center">
+            {leadingIcon}
+          </div>
+        )}
         {suffix && (
           <div className="absolute inset-y-0 right-4 flex items-center">
             {suffix}
