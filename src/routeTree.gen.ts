@@ -11,6 +11,7 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as authRouteRouteImport } from './routes/(auth)/route'
+import { Route as authedRouteRouteImport } from './routes/(authed)/route'
 import { Route as WelcomeRouteImport } from './routes/welcome'
 import { Route as authConfirmCodeRouteImport } from './routes/(auth)/confirm-code'
 import { Route as authRequestCodeRouteImport } from './routes/(auth)/request-code'
@@ -18,8 +19,11 @@ import { Route as authResetPinRouteImport } from './routes/(auth)/reset-pin'
 import { Route as authSignInRouteImport } from './routes/(auth)/sign-in'
 import { Route as authSignUpRouteImport } from './routes/(auth)/sign-up'
 import { Route as authSignoutRouteImport } from './routes/(auth)/signout'
-import { Route as authedDashboardRouteImport } from './routes/(authed)/dashboard'
 import { Route as authedOnboardingRouteImport } from './routes/(authed)/onboarding'
+import { Route as authedProfileRouteImport } from './routes/(authed)/profile'
+import { Route as authedSettingsRouteImport } from './routes/(authed)/settings'
+import { Route as autheddashboardDashboardRouteImport } from './routes/(authed)/(dashboard)/dashboard'
+import { Route as authedNavigationDesktopNavigationRouteImport } from './routes/(authed)/navigation/desktop-navigation'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -28,6 +32,10 @@ const IndexRoute = IndexRouteImport.update({
 } as any)
 const authRouteRoute = authRouteRouteImport.update({
   id: '/(auth)',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const authedRouteRoute = authedRouteRouteImport.update({
+  id: '/(authed)',
   getParentRoute: () => rootRouteImport,
 } as any)
 const WelcomeRoute = WelcomeRouteImport.update({
@@ -65,16 +73,33 @@ const authSignoutRoute = authSignoutRouteImport.update({
   path: '/signout',
   getParentRoute: () => authRouteRoute,
 } as any)
-const authedDashboardRoute = authedDashboardRouteImport.update({
-  id: '/(authed)/dashboard',
-  path: '/dashboard',
-  getParentRoute: () => rootRouteImport,
-} as any)
 const authedOnboardingRoute = authedOnboardingRouteImport.update({
-  id: '/(authed)/onboarding',
+  id: '/onboarding',
   path: '/onboarding',
-  getParentRoute: () => rootRouteImport,
+  getParentRoute: () => authedRouteRoute,
 } as any)
+const authedProfileRoute = authedProfileRouteImport.update({
+  id: '/profile',
+  path: '/profile',
+  getParentRoute: () => authedRouteRoute,
+} as any)
+const authedSettingsRoute = authedSettingsRouteImport.update({
+  id: '/settings',
+  path: '/settings',
+  getParentRoute: () => authedRouteRoute,
+} as any)
+const autheddashboardDashboardRoute =
+  autheddashboardDashboardRouteImport.update({
+    id: '/(dashboard)/dashboard',
+    path: '/dashboard',
+    getParentRoute: () => authedRouteRoute,
+  } as any)
+const authedNavigationDesktopNavigationRoute =
+  authedNavigationDesktopNavigationRouteImport.update({
+    id: '/navigation/desktop-navigation',
+    path: '/navigation/desktop-navigation',
+    getParentRoute: () => authedRouteRoute,
+  } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -85,8 +110,11 @@ export interface FileRoutesByFullPath {
   '/sign-in': typeof authSignInRoute
   '/sign-up': typeof authSignUpRoute
   '/signout': typeof authSignoutRoute
-  '/dashboard': typeof authedDashboardRoute
   '/onboarding': typeof authedOnboardingRoute
+  '/profile': typeof authedProfileRoute
+  '/settings': typeof authedSettingsRoute
+  '/dashboard': typeof autheddashboardDashboardRoute
+  '/navigation/desktop-navigation': typeof authedNavigationDesktopNavigationRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -97,13 +125,17 @@ export interface FileRoutesByTo {
   '/sign-in': typeof authSignInRoute
   '/sign-up': typeof authSignUpRoute
   '/signout': typeof authSignoutRoute
-  '/dashboard': typeof authedDashboardRoute
   '/onboarding': typeof authedOnboardingRoute
+  '/profile': typeof authedProfileRoute
+  '/settings': typeof authedSettingsRoute
+  '/dashboard': typeof autheddashboardDashboardRoute
+  '/navigation/desktop-navigation': typeof authedNavigationDesktopNavigationRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/(auth)': typeof authRouteRouteWithChildren
+  '/(authed)': typeof authedRouteRouteWithChildren
   '/welcome': typeof WelcomeRoute
   '/(auth)/confirm-code': typeof authConfirmCodeRoute
   '/(auth)/request-code': typeof authRequestCodeRoute
@@ -111,8 +143,11 @@ export interface FileRoutesById {
   '/(auth)/sign-in': typeof authSignInRoute
   '/(auth)/sign-up': typeof authSignUpRoute
   '/(auth)/signout': typeof authSignoutRoute
-  '/(authed)/dashboard': typeof authedDashboardRoute
   '/(authed)/onboarding': typeof authedOnboardingRoute
+  '/(authed)/profile': typeof authedProfileRoute
+  '/(authed)/settings': typeof authedSettingsRoute
+  '/(authed)/(dashboard)/dashboard': typeof autheddashboardDashboardRoute
+  '/(authed)/navigation/desktop-navigation': typeof authedNavigationDesktopNavigationRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -125,8 +160,11 @@ export interface FileRouteTypes {
     | '/sign-in'
     | '/sign-up'
     | '/signout'
-    | '/dashboard'
     | '/onboarding'
+    | '/profile'
+    | '/settings'
+    | '/dashboard'
+    | '/navigation/desktop-navigation'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -137,12 +175,16 @@ export interface FileRouteTypes {
     | '/sign-in'
     | '/sign-up'
     | '/signout'
-    | '/dashboard'
     | '/onboarding'
+    | '/profile'
+    | '/settings'
+    | '/dashboard'
+    | '/navigation/desktop-navigation'
   id:
     | '__root__'
     | '/'
     | '/(auth)'
+    | '/(authed)'
     | '/welcome'
     | '/(auth)/confirm-code'
     | '/(auth)/request-code'
@@ -150,16 +192,18 @@ export interface FileRouteTypes {
     | '/(auth)/sign-in'
     | '/(auth)/sign-up'
     | '/(auth)/signout'
-    | '/(authed)/dashboard'
     | '/(authed)/onboarding'
+    | '/(authed)/profile'
+    | '/(authed)/settings'
+    | '/(authed)/(dashboard)/dashboard'
+    | '/(authed)/navigation/desktop-navigation'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   authRouteRoute: typeof authRouteRouteWithChildren
+  authedRouteRoute: typeof authedRouteRouteWithChildren
   WelcomeRoute: typeof WelcomeRoute
-  authedDashboardRoute: typeof authedDashboardRoute
-  authedOnboardingRoute: typeof authedOnboardingRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -176,6 +220,13 @@ declare module '@tanstack/react-router' {
       path: ''
       fullPath: '/'
       preLoaderRoute: typeof authRouteRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/(authed)': {
+      id: '/(authed)'
+      path: ''
+      fullPath: '/'
+      preLoaderRoute: typeof authedRouteRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/welcome': {
@@ -227,19 +278,40 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof authSignoutRouteImport
       parentRoute: typeof authRouteRoute
     }
-    '/(authed)/dashboard': {
-      id: '/(authed)/dashboard'
-      path: '/dashboard'
-      fullPath: '/dashboard'
-      preLoaderRoute: typeof authedDashboardRouteImport
-      parentRoute: typeof rootRouteImport
-    }
     '/(authed)/onboarding': {
       id: '/(authed)/onboarding'
       path: '/onboarding'
       fullPath: '/onboarding'
       preLoaderRoute: typeof authedOnboardingRouteImport
-      parentRoute: typeof rootRouteImport
+      parentRoute: typeof authedRouteRoute
+    }
+    '/(authed)/profile': {
+      id: '/(authed)/profile'
+      path: '/profile'
+      fullPath: '/profile'
+      preLoaderRoute: typeof authedProfileRouteImport
+      parentRoute: typeof authedRouteRoute
+    }
+    '/(authed)/settings': {
+      id: '/(authed)/settings'
+      path: '/settings'
+      fullPath: '/settings'
+      preLoaderRoute: typeof authedSettingsRouteImport
+      parentRoute: typeof authedRouteRoute
+    }
+    '/(authed)/(dashboard)/dashboard': {
+      id: '/(authed)/(dashboard)/dashboard'
+      path: '/dashboard'
+      fullPath: '/dashboard'
+      preLoaderRoute: typeof autheddashboardDashboardRouteImport
+      parentRoute: typeof authedRouteRoute
+    }
+    '/(authed)/navigation/desktop-navigation': {
+      id: '/(authed)/navigation/desktop-navigation'
+      path: '/navigation/desktop-navigation'
+      fullPath: '/navigation/desktop-navigation'
+      preLoaderRoute: typeof authedNavigationDesktopNavigationRouteImport
+      parentRoute: typeof authedRouteRoute
     }
   }
 }
@@ -266,12 +338,32 @@ const authRouteRouteWithChildren = authRouteRoute._addFileChildren(
   authRouteRouteChildren,
 )
 
+interface authedRouteRouteChildren {
+  authedOnboardingRoute: typeof authedOnboardingRoute
+  authedProfileRoute: typeof authedProfileRoute
+  authedSettingsRoute: typeof authedSettingsRoute
+  autheddashboardDashboardRoute: typeof autheddashboardDashboardRoute
+  authedNavigationDesktopNavigationRoute: typeof authedNavigationDesktopNavigationRoute
+}
+
+const authedRouteRouteChildren: authedRouteRouteChildren = {
+  authedOnboardingRoute: authedOnboardingRoute,
+  authedProfileRoute: authedProfileRoute,
+  authedSettingsRoute: authedSettingsRoute,
+  autheddashboardDashboardRoute: autheddashboardDashboardRoute,
+  authedNavigationDesktopNavigationRoute:
+    authedNavigationDesktopNavigationRoute,
+}
+
+const authedRouteRouteWithChildren = authedRouteRoute._addFileChildren(
+  authedRouteRouteChildren,
+)
+
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   authRouteRoute: authRouteRouteWithChildren,
+  authedRouteRoute: authedRouteRouteWithChildren,
   WelcomeRoute: WelcomeRoute,
-  authedDashboardRoute: authedDashboardRoute,
-  authedOnboardingRoute: authedOnboardingRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

@@ -1,7 +1,8 @@
 import ThemeToggle from "#/components/theme/theme-toggle";
 import { Button } from "#/components/ui/button";
 import { Link } from "@tanstack/react-router";
-import { ArrowRight } from "lucide-react";
+import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
+import { faArrowRight } from "@fortawesome/free-solid-svg-icons";
 
 export const NotFound = () => {
   return (
@@ -22,7 +23,7 @@ export const NotFound = () => {
 
         <Button asChild>
           <Link to="/sign-in">
-            Sign in <ArrowRight />
+            Sign in <FontAwesomeIcon icon={faArrowRight} />
           </Link>
         </Button>
       </div>

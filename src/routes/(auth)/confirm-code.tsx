@@ -2,10 +2,14 @@ import { useState } from "react";
 import { TextField } from "#/components/forms/text-field";
 import { Button } from "#/components/ui/button";
 import { confirmCodeInputSchema } from "#/lib/validations/auth";
-import { confirmCodeFn, requestCodeFn } from "#/server/auth.functions";
+import {
+  confirmResetCodeFn,
+  requestResetCodeFn,
+} from "#/server/auth.functions";
 import { revalidateLogic, useForm } from "@tanstack/react-form";
 import { createFileRoute, Link, useRouter } from "@tanstack/react-router";
-import { ArrowRight } from "lucide-react";
+import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
+import { faArrowRight, faKey } from "@fortawesome/free-solid-svg-icons";
 import toast from "react-hot-toast";
 
 export const Route = createFileRoute("/(auth)/confirm-code")({
@@ -29,7 +33,7 @@ function confirmCodePage() {
 
     setIsResending(true);
     try {
-      const result = await requestCodeFn({ data: { phone } });
+      const result = await requestResetCodeFn({ data: { phone } });
       if (!result.ok) {
         toast.error(result.message);
         return;
@@ -56,7 +60,7 @@ function confirmCodePage() {
       }
 
       try {
-        const result = await confirmCodeFn({
+        const result = await confirmResetCodeFn({
           data: { phone, code: value.code },
         });
 
@@ -105,6 +109,7 @@ function confirmCodePage() {
               maxLength={6}
               label="6-digit code"
               placeholder="000000"
+              leadingIcon={<FontAwesomeIcon icon={faKey} />}
             />
           )}
         </Field>
@@ -117,7 +122,7 @@ function confirmCodePage() {
                   "Confirming code..."
                 ) : (
                   <>
-                    Confirm code <ArrowRight />
+                    Confirm code <FontAwesomeIcon icon={faArrowRight} />
                   </>
                 )}
               </Button>

@@ -1,3 +1,4 @@
+import { useState } from "react";
 import { TextField } from "#/components/forms/text-field";
 import { Button } from "#/components/ui/button";
 import { resetPinSchema } from "#/lib/validations/auth";
@@ -9,7 +10,13 @@ import {
   redirect,
   useRouter,
 } from "@tanstack/react-router";
-import { ArrowRight } from "lucide-react";
+import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
+import {
+  faArrowRight,
+  faEye,
+  faEyeSlash,
+  faLock,
+} from "@fortawesome/free-solid-svg-icons";
 import toast from "react-hot-toast";
 
 export const Route = createFileRoute("/(auth)/reset-pin")({
@@ -25,6 +32,7 @@ export const Route = createFileRoute("/(auth)/reset-pin")({
 });
 
 function resetPin() {
+  const [showPin, setShowPin] = useState(false);
   const router = useRouter();
   const { phone } = Route.useSearch();
 
@@ -75,12 +83,24 @@ function resetPin() {
           {(field) => (
             <TextField
               field={field}
-              type="password"
+              type={showPin ? "text" : "password"}
               inputMode="numeric"
               autoComplete="new-password"
               maxLength={4}
               label="New 4-digit PIN"
-              placeholder="••••"
+              placeholder={showPin ? "0000" : "••••"}
+              className="pr-14 tracking-[0.4em]"
+              leadingIcon={<FontAwesomeIcon icon={faLock} />}
+              suffix={
+                <button
+                  type="button"
+                  onClick={() => setShowPin((value) => !value)}
+                  aria-label={showPin ? "Hide PIN" : "Show PIN"}
+                  className="text-muted-foreground focus-visible:ring-ring flex size-11 cursor-pointer items-center justify-center rounded-full outline-none focus-visible:ring-2"
+                >
+                  <FontAwesomeIcon icon={showPin ? faEyeSlash : faEye} />
+                </button>
+              }
             />
           )}
         </Field>
@@ -93,7 +113,7 @@ function resetPin() {
                   "Setting PIN..."
                 ) : (
                   <>
-                    Set new PIN <ArrowRight />
+                    Set new PIN <FontAwesomeIcon icon={faArrowRight} />
                   </>
                 )}
               </Button>

@@ -1,6 +1,6 @@
 import { deleteCookie, getCookie } from "@tanstack/react-start/server";
-import { getDb } from "../db.server";
-import { SESSION_COOKIE } from "./auth.server";
+import { getDb } from "../../db.server";
+import { SESSION_COOKIE } from "../session.server/session.server";
 import { createHash } from "node:crypto";
 import { authSessions } from "#/db/schema";
 import { eq } from "drizzle-orm";

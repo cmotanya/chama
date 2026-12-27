@@ -7,7 +7,8 @@ import { chama_types } from "#/data/chama-options";
 import { onboardingSchema } from "#/lib/validations/auth";
 import { revalidateLogic, useForm } from "@tanstack/react-form";
 import { createFileRoute } from "@tanstack/react-router";
-import { ArrowRight } from "lucide-react";
+import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
+import { faArrowRight } from "@fortawesome/free-solid-svg-icons";
 import { useState } from "react";
 
 export const Route = createFileRoute("/(authed)/onboarding")({
@@ -65,7 +66,7 @@ function OnboardingPage() {
   };
 
   return (
-    <section className="bg-background text-foreground relative mx-auto flex min-h-dvh w-full max-w-md flex-col items-center justify-center px-6 pt-20 pb-5">
+    <section className="bg-background text-foreground relative mx-auto flex min-h-full w-full max-w-md flex-col items-center justify-center px-6 pt-20 pb-5">
       Step {step + 1} of {totalSteps}
       <form
         onSubmit={(e) => {
@@ -127,7 +128,7 @@ function OnboardingPage() {
         <div className="mx-5 mt-auto flex flex-col gap-3">
           {step < totalSteps - 1 && (
             <Button type="button" onClick={() => handleNextStep()}>
-              Continue <ArrowRight />
+              Continue <FontAwesomeIcon icon={faArrowRight} />
             </Button>
           )}
         </div>

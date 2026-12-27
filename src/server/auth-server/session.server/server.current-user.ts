@@ -1,9 +1,9 @@
 import { createHash } from "node:crypto";
-import { getDb } from "../db.server";
+import { getDb } from "../../db.server";
 import { authSessions, users } from "#/db/schema";
 import { eq, and, gt } from "drizzle-orm";
 import { getCookie } from "@tanstack/react-start/server";
-import { SESSION_COOKIE } from "./auth.server";
+import { SESSION_COOKIE } from "./session.server";
 
 export async function getCurrentUser() {
   const token = getCookie(SESSION_COOKIE);

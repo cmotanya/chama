@@ -1,16 +1,20 @@
 import { pinReset, users } from "#/db/schema";
 import { randomInt } from "node:crypto";
-import {
-  RESET_CODE_TIMER_MS,
-  RESET_REQUEST_TIMER_MS,
-  sha256,
-} from "./auth.server";
-import { getDb } from "../db.server";
+
 import { eq } from "drizzle-orm";
+import { getDb } from "#/server/db.server";
+import { RESET_CODE_TIMER_MS, sha256 } from "../session.server/session.server";
 
 export async function requestCode(input: { phone: string }) {
+  if (process.env.NODE_ENV === "production") {
+    return {
+      ok: false as const,
+      message:
+        "PIN reset requests aren’t available yet. Please contact support.",
+    };
+  }
+
   const db = getDb();
-  const isProd = process.env.NODE_ENV === "production";
 
   try {
     const user = await db
@@ -20,20 +24,6 @@ export async function requestCode(input: { phone: string }) {
       .limit(1);
 
     if (user.length === 0) return { ok: true as const };
-
-    const existingUser = await db
-      .select({ createdAt: pinReset.createdAt })
-      .from(pinReset)
-      .where(eq(pinReset.phone, input.phone))
-      .limit(1);
-
-    if (
-      isProd &&
-      existingUser.length > 0 &&
-      Date.now() - existingUser[0].createdAt.getTime() < RESET_REQUEST_TIMER_MS
-    ) {
-      return { ok: true as const };
-    }
 
     const code = String(randomInt(0, 1_000_000)).padStart(6, "0");
     const now = new Date();
@@ -49,15 +39,6 @@ export async function requestCode(input: { phone: string }) {
       .insert(pinReset)
       .values(values)
       .onConflictDoUpdate({ target: pinReset.phone, set: values });
-
-    if (isProd) {
-      await db.delete(pinReset).where(eq(pinReset.phone, input.phone));
-      return {
-        ok: false as const,
-        message:
-          "PIN reset requests aren't available yet. Please contact support.",
-      };
-    }
 
     const maskedPhone = `${input.phone.slice(0, 4)}${"*".repeat(
       Math.max(0, input.phone.length - 6),

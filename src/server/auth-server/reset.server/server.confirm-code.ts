@@ -1,7 +1,7 @@
 import { pinReset } from "#/db/schema";
 import { eq, sql } from "drizzle-orm";
-import { getDb } from "../db.server";
-import { RESET_CODE_TIMER_MS, sha256 } from "./auth.server";
+import { getDb } from "../../db.server";
+import { RESET_CODE_TIMER_MS, sha256 } from "../session.server/session.server";
 import { timingSafeEqual } from "node:crypto";
 
 const MAX_RESET_ATTEMPTS = 5;
@@ -31,6 +31,7 @@ export async function confirmCode(input: { phone: string; code: string }) {
       .limit(1);
 
     if (
+      !code ||
       !code.codeHash ||
       code.expiresAt < new Date() ||
       code.attempts >= MAX_RESET_ATTEMPTS

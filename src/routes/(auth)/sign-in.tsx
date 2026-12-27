@@ -1,14 +1,5 @@
 import { useState } from "react";
 import { createFileRoute, Link, useRouter } from "@tanstack/react-router";
-import {
-  ArrowRight,
-  Eye,
-  EyeOff,
-  Fingerprint,
-  LockKeyhole,
-  Phone,
-} from "lucide-react";
-
 import ThemeToggle from "#/components/theme/theme-toggle";
 import { TextField } from "#/components/forms/text-field";
 import { Button } from "#/components/ui/button";
@@ -16,8 +7,17 @@ import { Checkbox } from "#/components/ui/checkbox";
 import { loginSchema } from "#/lib/validations/auth";
 import { revalidateLogic, useForm } from "@tanstack/react-form";
 import { cn } from "cn";
-import { loginFn } from "#/server/auth.functions";
+import { signinFn } from "#/server/auth.functions";
 import toast from "react-hot-toast";
+import {
+  faArrowRight,
+  faEye,
+  faEyeSlash,
+  faFingerprint,
+  faLock,
+  faPhone,
+} from "@fortawesome/free-solid-svg-icons";
+import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 
 export const Route = createFileRoute("/(auth)/sign-in")({
   component: signInPage,
@@ -36,23 +36,22 @@ function signInPage() {
 
     onSubmit: async ({ value }) => {
       try {
-        const result = await loginFn({ data: value });
+        const result = await signinFn({ data: value });
 
         if (!result.ok) {
           toast.error(result.message);
           return;
         }
 
-        toast.success("Signed in successfully.");
         router.invalidate({ sync: true });
         await router.navigate({ to: "/dashboard" });
       } catch {
-        toast.error("We couldn't connect to sign in. Please try again.");
+        toast.error("We couldn’t sign you in. Please try again.");
       }
     },
 
     onSubmitInvalid() {
-      toast.error("Please check the highlighted fields.");
+      toast.error("Enter a valid phone number and 4-digit PIN.");
 
       const invalidInput = document.querySelector(
         '[aria-invalid="true"]',
@@ -80,6 +79,7 @@ function signInPage() {
         className="mt-10 flex w-full flex-1 flex-col px-6"
       >
         <div className="flex flex-col gap-5">
+          {/* phone filed */}
           <Field
             name="phone"
             children={(field) => (
@@ -90,10 +90,12 @@ function signInPage() {
                 autoComplete="tel"
                 label="Phone number"
                 placeholder="712 345 678"
-                leadingIcon={<Phone size={18} />}
+                leadingIcon={<FontAwesomeIcon icon={faPhone} />}
               />
             )}
           />
+
+          {/* PIN field */}
           <div className="flex flex-col gap-3">
             <Field
               name="pin"
@@ -106,7 +108,8 @@ function signInPage() {
                   maxLength={4}
                   label="PIN"
                   placeholder={showPin ? "0000" : "••••"}
-                  leadingIcon={<LockKeyhole size={18} />}
+                  className="tracking-[0.4em]"
+                  leadingIcon={<FontAwesomeIcon icon={faLock} />}
                   suffix={
                     <button
                       type="button"
@@ -114,7 +117,11 @@ function signInPage() {
                       aria-label={showPin ? "Hide PIN" : "Show PIN"}
                       className="text-muted-foreground focus-visible:ring-ring flex size-11 cursor-pointer items-center justify-center rounded-full outline-none focus-visible:ring-2"
                     >
-                      {showPin ? <EyeOff size={18} /> : <Eye size={18} />}
+                      {showPin ? (
+                        <FontAwesomeIcon icon={faEyeSlash} />
+                      ) : (
+                        <FontAwesomeIcon icon={faEye} />
+                      )}
                     </button>
                   }
                 />
@@ -164,7 +171,7 @@ function signInPage() {
                   "Signing in..."
                 ) : (
                   <>
-                    Sign in <ArrowRight />
+                    Sign in <FontAwesomeIcon icon={faArrowRight} />
                   </>
                 )}
               </Button>
@@ -174,7 +181,7 @@ function signInPage() {
           <Subscribe selector={(state) => [state.isSubmitting]}>
             {([isSubmitting]) => (
               <Button type="button" disabled={isSubmitting}>
-                Use fingerprint instead <Fingerprint />
+                Use fingerprint instead <FontAwesomeIcon icon={faFingerprint} />
               </Button>
             )}
           </Subscribe>

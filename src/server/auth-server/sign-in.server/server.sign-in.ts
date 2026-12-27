@@ -1,28 +1,33 @@
 import { loginAttempts, users } from "#/db/schema";
+import { getDb } from "#/server/db.server";
+
+import { eq, sql } from "drizzle-orm";
 import {
-  createSession,
+  verifyPin,
+  scryptAsync,
   LOGIN_WINDOW_MS,
   MAX_LOGIN_ATTEMPTS,
-  scryptAsync,
-  verifyPin,
-} from "./auth.server";
-import { getDb } from "../db.server";
-import { eq, sql } from "drizzle-orm";
+  createSession,
+} from "../session.server/session.server";
 
-export async function loginWithPin(input: {
+export async function signinWithPin(input: {
   phone: string;
   pin: string;
   rememberMe: boolean;
 }) {
   const db = getDb();
   const now = new Date();
-  const [attempt] = await db
+  const attempts = await db
     .select({ lockedUntil: loginAttempts.lockedUntil })
     .from(loginAttempts)
     .where(eq(loginAttempts.phone, input.phone))
     .limit(1);
 
-  if (attempt?.lockedUntil && attempt.lockedUntil > now) {
+  if (
+    attempts.length > 0 &&
+    attempts[0].lockedUntil &&
+    attempts[0].lockedUntil > now
+  ) {
     return {
       ok: false as const,
       message: "Too many attempts. Please try again in 15 minutes.",

@@ -1,5 +1,6 @@
 import * as React from "react";
-import { Check } from "lucide-react";
+import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
+import { faCheck } from "@fortawesome/free-solid-svg-icons";
 import { Checkbox as CheckboxPrimitive } from "radix-ui";
 
 import { cn } from "#/lib/utils";
@@ -21,7 +22,7 @@ function Checkbox({
         data-slot="checkbox-indicator"
         className="flex items-center justify-center text-current"
       >
-        <Check className="size-3.5" strokeWidth={3} />
+        <FontAwesomeIcon icon={faCheck} className="size-3.5" />
       </CheckboxPrimitive.Indicator>
     </CheckboxPrimitive.Root>
   );

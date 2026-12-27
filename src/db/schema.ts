@@ -53,3 +53,25 @@ export const pinReset = pgTable("pin_reset", {
     .defaultNow()
     .notNull(),
 });
+
+export const signupUserCodes = pgTable("signup_codes", {
+  code: text("code").primaryKey(),
+  name: text("name"),
+  phone: text("phone").unique(),
+  expiresAt: timestamp("expires_at", { withTimezone: true }).notNull(),
+  usedAt: timestamp("used_at", { withTimezone: true }),
+  createdAt: timestamp("created_at", { withTimezone: true })
+    .defaultNow()
+    .notNull(),
+});
+
+export const signupCodeFailures = pgTable(
+  "signup_code_failure",
+  {
+    id: serial("id").primaryKey(),
+    createdAt: timestamp("created_at", { withTimezone: true })
+      .defaultNow()
+      .notNull(),
+  },
+  (t) => [index("signup_code_failures_created_at_idx").on(t.createdAt)],
+);

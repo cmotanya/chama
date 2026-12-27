@@ -2,7 +2,8 @@ import { Button } from "#/components/ui/button";
 import { welcomeFn } from "#/server/auth.functions";
 import { cn } from "#/lib/utils";
 import { createFileRoute, useRouter } from "@tanstack/react-router";
-import { ArrowRight } from "lucide-react";
+import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
+import { faArrowRight } from "@fortawesome/free-solid-svg-icons";
 import { useState } from "react";
 
 export const Route = createFileRoute("/welcome")({
@@ -105,7 +106,7 @@ function WelcomePage() {
       </div>
 
       <Button onClick={handleNext} className="mt-auto w-full">
-        {buttonLabel} <ArrowRight className={cn(lastSlide && "hidden")} />
+        {buttonLabel} <FontAwesomeIcon icon={faArrowRight} className={cn(lastSlide && "hidden")} />
       </Button>
     </section>
   );

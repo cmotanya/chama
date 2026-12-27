@@ -1,10 +1,11 @@
 import { TextField } from "#/components/forms/text-field";
 import { Button } from "#/components/ui/button";
 import { requestCodeSchema } from "#/lib/validations/auth";
-import { requestCodeFn } from "#/server/auth.functions";
+import { requestResetCodeFn } from "#/server/auth.functions";
 import { revalidateLogic, useForm } from "@tanstack/react-form";
 import { createFileRoute, Link, useRouter } from "@tanstack/react-router";
-import { ArrowRight } from "lucide-react";
+import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
+import { faArrowRight, faPhone } from "@fortawesome/free-solid-svg-icons";
 import toast from "react-hot-toast";
 
 export const Route = createFileRoute("/(auth)/request-code")({
@@ -21,7 +22,7 @@ function requestCodePage() {
 
     onSubmit: async ({ value }) => {
       try {
-        const result = await requestCodeFn({ data: value });
+        const result = await requestResetCodeFn({ data: value });
 
         if (!result.ok) {
           toast.error(result.message);
@@ -73,6 +74,7 @@ function requestCodePage() {
               autoComplete="tel"
               label="Phone number"
               placeholder="+254 712 345 678"
+              leadingIcon={<FontAwesomeIcon icon={faPhone} />}
             />
           )}
         </Field>
@@ -85,7 +87,7 @@ function requestCodePage() {
                   "Sending code..."
                 ) : (
                   <>
-                    Send reset code <ArrowRight />
+                    Send reset code <FontAwesomeIcon icon={faArrowRight} />
                   </>
                 )}
               </Button>

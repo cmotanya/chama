@@ -1,104 +1,96 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
+import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
+import { faDesktop, faMoon, faSun } from "@fortawesome/free-solid-svg-icons";
 import { cn } from "#/lib/utils";
-import { Moon } from "./moon";
-import { Sun } from "./sun";
 
-type ThemeMode = "light" | "dark";
-type IconPhase = "enter" | "exit";
+type ThemeMode = "light" | "dark" | "system";
 
 function getInitialMode(): ThemeMode {
-  if (typeof window === "undefined") return "light";
-  return localStorage.getItem("theme") === "dark" ? "dark" : "light";
+  if (typeof window === "undefined") return "system";
+  const stored = localStorage.getItem("theme");
+  if (stored === "light" || stored === "dark") return stored;
+  return "system";
 }
 
-function applyThemeMode(mode: ThemeMode) {
+function applyThemeMode(mode: ThemeMode, persist = true) {
+  const resolved =
+    mode === "system"
+      ? window.matchMedia("(prefers-color-scheme: dark)").matches
+        ? "dark"
+        : "light"
+      : mode;
+
   document.documentElement.classList.remove("light", "dark");
-  document.documentElement.classList.add(mode);
-  document.documentElement.setAttribute("data-theme", mode);
-  document.documentElement.style.colorScheme = mode;
+  document.documentElement.classList.add(resolved);
+  document.documentElement.style.colorScheme = resolved;
 
-  if (typeof window !== "undefined") {
-    localStorage.setItem("theme", mode);
+  if (mode === "system") {
+    document.documentElement.removeAttribute("data-theme");
+  } else {
+    document.documentElement.setAttribute("data-theme", mode);
   }
+
+  if (persist) localStorage.setItem("theme", mode === "system" ? "auto" : mode);
 }
 
-type ThemeToggleProps = {
-  className?: string;
-};
+function nextMode(mode: ThemeMode): ThemeMode {
+  if (mode === "system") return "light";
+  if (mode === "light") return "dark";
+  return "system";
+}
 
-export default function ThemeToggle({ className }: ThemeToggleProps) {
-  const [mode, setMode] = useState<ThemeMode>("light");
+export default function ThemeToggle({ className }: { className?: string }) {
+  const [mode, setMode] = useState<ThemeMode>("system");
   const [mounted, setMounted] = useState(false);
-  const [phase, setPhase] = useState<IconPhase>("enter");
-  const [ripple, setRipple] = useState(false);
-  const animating = useRef(false);
 
   useEffect(() => {
-    const resolved = document.documentElement.classList.contains("dark")
-      ? "dark"
-      : "light";
-    setMode(resolved);
+    const initial = getInitialMode();
+    setMode(initial);
+    applyThemeMode(initial, false);
     setMounted(true);
   }, []);
 
-  function toggleMode() {
-    if (animating.current) return;
-    animating.current = true;
+  useEffect(() => {
+    if (!mounted || mode !== "system") return;
 
-    setPhase("exit");
-    setRipple(true);
+    const media = window.matchMedia("(prefers-color-scheme: dark)");
+    const syncSystemTheme = () => applyThemeMode("system", false);
+    media.addEventListener("change", syncSystemTheme);
+    return () => media.removeEventListener("change", syncSystemTheme);
+  }, [mode, mounted]);
 
-    setTimeout(() => {
-      const next: ThemeMode = mode === "light" ? "dark" : "light";
-      setMode(next);
-      applyThemeMode(next);
-      setPhase("enter");
-      setTimeout(() => {
-        animating.current = false;
-      }, 320);
-    }, 180);
-  }
-
-  const isLight = mode === "light";
+  const next = nextMode(mode);
+  const icon =
+    mode === "system" ? (
+      <FontAwesomeIcon icon={faDesktop} className="text-lg" />
+    ) : mode === "dark" ? (
+      <FontAwesomeIcon icon={faMoon} className="text-lg" />
+    ) : (
+      <FontAwesomeIcon icon={faSun} className="text-lg" />
+    );
 
   return (
     <button
       type="button"
-      onClick={toggleMode}
-      aria-label={`Switch to ${isLight ? "dark" : "light"} mode`}
-      aria-pressed={!isLight}
+      onClick={() => {
+        const updated = nextMode(mode);
+        setMode(updated);
+        applyThemeMode(updated);
+      }}
+      aria-label={`Theme is ${mode}. Switch to ${next} theme.`}
+      title={`Theme: ${mode}`}
+      aria-pressed={mode === "dark"}
       className={cn(
-        "relative size-12 cursor-pointer overflow-hidden",
-        "flex items-center justify-center",
-        "transition-all duration-300 ease-out",
-        "hover:scale-105 focus-visible:outline-none active:scale-95 active:animate-spin",
-        "focus-visible:ring-primary focus-visible:ring-2 focus-visible:ring-offset-2",
-        isLight
-          ? "border-inverse-primary bg-surface"
-          : "border-outline-variant",
+        "border-border bg-card text-foreground focus-visible:ring-ring hover:bg-muted flex size-12 cursor-pointer items-center justify-center rounded-xl border transition-colors focus-visible:ring-2 focus-visible:outline-none",
         className,
       )}
-      onAnimationEnd={() => setRipple(false)}
     >
-      {/* Ripple */}
-      {ripple && (
-        <span
-          aria-hidden="true"
-          className={["absolute inset-0", "animate-theme-ripple"].join(" ")}
-        />
-      )}
-
-      {/* Icon */}
-      <span
-        aria-hidden="true"
-        suppressHydrationWarning
-        className={[
-          "absolute flex items-center justify-center",
-          phase === "enter" ? "animate-theme-enter" : "animate-theme-exit",
-          mounted ? "opacity-100" : "opacity-0",
-        ].join(" ")}
-      >
-        {isLight ? <Sun /> : <Moon />}
+      <span aria-hidden="true" suppressHydrationWarning>
+        {mounted ? (
+          icon
+        ) : (
+          <FontAwesomeIcon icon={faDesktop} className="text-lg" />
+        )}
       </span>
     </button>
   );
